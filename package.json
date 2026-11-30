@@ -1,0 +1,26 @@
+{
+  "name": "stoa-gasless-agent",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A typed x402 / EIP-3009 buyer for Stoa agent services on Robinhood Chain.",
+  "engines": {
+    "node": ">=20.6"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "vitest run",
+    "buy": "tsx src/cli.ts",
+    "verify-payment": "node scripts/verify-payment.mjs"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "viem": "^2.21.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.8"
+  }
+}
