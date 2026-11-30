@@ -24,7 +24,7 @@ export interface RelayReceipt {
 
 const TRANSFER_ABI = parseAbi(["function transfer(address to,uint256 value)"]);
 
-export function validateStoaPayQuote(quote: StoaPayQuote, asset: Address, payer: Address, payTo: Address, minValue: bigint): void {
+export function validateStoaPayQuote(quote: StoaPayQuote, asset: Address, payTo: Address, minValue: bigint): void {
   if (quote.transfer !== true || quote.approval) {
     throw new Error("The Stoa Pay fallback only submits a direct USDG transfer; quotes requiring a swap or approval are refused.");
   }
@@ -51,7 +51,7 @@ function findTransfer(receiptLogs: readonly { address: Address; data: Hex; topic
   for (const log of receiptLogs) {
     if (log.address.toLowerCase() !== asset.toLowerCase()) continue;
     try {
-      const decoded = decodeEventLog({ abi: USDG_ABI, data: log.data, topics: log.topics, strict: false });
+      const decoded = decodeEventLog({ abi: USDG_ABI, data: log.data, topics: [...log.topics] as [Hex, ...Hex[]], strict: false });
       if (decoded.eventName !== "Transfer") continue;
       const args = decoded.args as { from: Address; to: Address; value: bigint };
       if (args.from.toLowerCase() === payer.toLowerCase()
@@ -104,7 +104,7 @@ export async function submitAuthorization(
   for (const log of receipt.logs) {
     if (log.address.toLowerCase() !== signed.domain.verifyingContract.toLowerCase()) continue;
     try {
-      const decoded = decodeEventLog({ abi: USDG_ABI, data: log.data, topics: log.topics, strict: false });
+      const decoded = decodeEventLog({ abi: USDG_ABI, data: log.data, topics: [...log.topics] as [Hex, ...Hex[]], strict: false });
       if (decoded.eventName !== "AuthorizationUsed") continue;
       const args = decoded.args as { authorizer: Address; nonce: Hex };
       if (args.authorizer.toLowerCase() === signed.message.from.toLowerCase()
@@ -136,7 +136,7 @@ export async function submitStoaPayTransaction(
   payTo: Address,
   minValue: bigint,
 ): Promise<RelayReceipt> {
-  validateStoaPayQuote(quote, asset, payer, payTo, minValue);
+  validateStoaPayQuote(quote, asset, payTo, minValue);
   const payerAccount = privateKeyToAccount(payerPrivateKey);
   if (payerAccount.address.toLowerCase() !== payer.toLowerCase()) throw new Error("The payer key does not match the Stoa Pay quote payer.");
   const publicClient = createPublicClient({ chain: robinhoodChain, transport: http(rpcUrl) });

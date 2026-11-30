@@ -236,7 +236,7 @@ export async function runBuyer(config: RuntimeConfig, options: BuyOptions): Prom
   } else {
     if (!call.pay?.link) throw new Error("Stoa did not return the normal Stoa Pay link needed for fallback mode.");
     normalQuote = await stoa.getPaymentQuote(call.pay.link, asset, payer.address);
-    validateStoaPayQuote(normalQuote, asset, payer.address, payTo, minimumPrice);
+    validateStoaPayQuote(normalQuote, asset, payTo, minimumPrice);
     paymentHeader = call.pay.link;
   }
 

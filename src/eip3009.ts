@@ -125,7 +125,7 @@ export async function signAuth(auth: AuthorizationData, privateKey: Hex): Promis
 export async function verifyAuthSignature(
   auth: AuthorizationData,
   signature: Hex,
-  expectedFrom = auth.message.from,
+  expectedFrom?: Address,
 ): Promise<boolean>;
 export async function verifyAuthSignature(
   auth: SignedAuthorization,

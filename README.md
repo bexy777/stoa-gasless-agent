@@ -99,7 +99,7 @@ npm run buy -- --service example --method stoa-pay --live
 
 ## Discovery and submission
 
-See [docs/DISCOVERY.md](docs/DISCOVERY.md) for current service listings, the full live x402 response, the example route behavior, and Robinhood network references. A bounty hand-in still requires a public GitHub repository, a real USDG payment transaction hash, and the service result. Submit those at [thenomad.website](https://thenomad.website) before the stated deadline. This local repository is not public yet and has no fabricated live proof.
+See [docs/DISCOVERY.md](docs/DISCOVERY.md) for service discovery observations, the captured x402 response, example route behavior, and Robinhood network references. The public repository is [github.com/bexy777/stoa-gasless-agent](https://github.com/bexy777/stoa-gasless-agent). A bounty hand-in still requires a real USDG payment transaction hash and the service result; submit those at [thenomad.website](https://thenomad.website) before the stated deadline. No live proof has been fabricated.
 
 ## Security
 
