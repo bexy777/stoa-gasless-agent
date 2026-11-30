@@ -1,0 +1,173 @@
+{
+  "createdAt": "2026-11-30T19:55:27.053Z",
+  "paymentMethod": "gasless",
+  "serviceId": "ed1bd215",
+  "serviceName": "Stoa trade brief (example)",
+  "endpoint": "https://stoadex.com/api/v1/services/example/brief?token=0x13E6993417616De724F2b337D65063f229e96718",
+  "priceBaseUnits": "10000",
+  "authorizedValueBaseUnits": "10000",
+  "asset": "0x5fc5360D0400a0Fd4f2af552ADD042D716F1d168",
+  "payer": "0x4588FA5148FdcCf2D74856037c71CaBE662087BC",
+  "payTo": "0x198c5C93259BEacd55862B8bEA0474a78441f995",
+  "nonce": "0x66e71d18b66c0b2335632beb7b2313d3ed5e1078551bb2a6b348236cfbc38169",
+  "paymentHeader": "stoa3009:ed1bd215:ea3993f05539b163:126779675:0x4588FA5148FdcCf2D74856037c71CaBE662087BC",
+  "txHash": "0xc638439d1e2f7222737df4301baffe1126cd206b8e84ce1a7c6fe06fcd792cef",
+  "blockNumber": "126779774",
+  "gasUsed": "85440",
+  "transferAmountBaseUnits": "10000",
+  "transferVerified": true,
+  "authorizationUsed": true,
+  "noHeaderResponse": {
+    "status": 402,
+    "body": {
+      "x402Version": 1,
+      "error": "payment required",
+      "accepts": [
+        {
+          "x402Version": 1,
+          "scheme": "exact",
+          "network": "eip155:4663",
+          "asset": "0x5fc5360D0400a0Fd4f2af552ADD042D716F1d168",
+          "payTo": "0x198c5C93259BEacd55862B8bEA0474a78441f995",
+          "maxAmountRequired": "10000",
+          "resource": "https://stoadex.com/api/v1/services/example/brief",
+          "maxTimeoutSeconds": 3600,
+          "extra": {
+            "name": "Global Dollar",
+            "version": "1"
+          },
+          "nonce": "0xade6bac48deeb5ff44bd0f1a45a19af683ed0640a7677a4b0a766be918c17d35",
+          "sign": {
+            "domain": {
+              "name": "Global Dollar",
+              "version": "1",
+              "chainId": 4663,
+              "verifyingContract": "0x5fc5360D0400a0Fd4f2af552ADD042D716F1d168"
+            },
+            "primaryType": "TransferWithAuthorization",
+            "message": {
+              "from": "<payer>",
+              "to": "0x198c5C93259BEacd55862B8bEA0474a78441f995",
+              "value": "10000",
+              "validAfter": "0",
+              "validBefore": "<unix time, at most 1 hour ahead>",
+              "nonce": "0xade6bac48deeb5ff44bd0f1a45a19af683ed0640a7677a4b0a766be918c17d35"
+            }
+          },
+          "submit": "Submit USDG.transferWithAuthorization(from, to, value, validAfter, validBefore, nonce, v, r, s) on Robinhood Chain (your runner or any relayer pays the gas). Stoa never submits or holds funds.",
+          "header": {
+            "X-Stoa-Pay": "stoa3009:ed1bd215:906e859bc89db262:126779710:<payer address>"
+          }
+        }
+      ],
+      "price": "0.01 USDG",
+      "buy": "https://stoadex.com/api/v1/services/ed1bd215/call",
+      "header": "X-Stoa-Pay"
+    }
+  },
+  "serviceResponse": {
+    "status": 200,
+    "body": {
+      "token": "0x13E6993417616De724F2b337D65063f229e96718",
+      "safety": {
+        "chain": "robinhood",
+        "token": "0x13E6993417616De724F2b337D65063f229e96718",
+        "symbol": "STOA",
+        "test": {
+          "amountIn": "1000000000000000",
+          "gas": "ETH",
+          "buyOk": true,
+          "sellOk": true,
+          "buyTaxPct": 0,
+          "sellTaxPct": 0,
+          "roundTripPct": -5.56,
+          "why": null
+        },
+        "creatorPct": 0,
+        "top10Pct": null,
+        "verdict": "ok",
+        "notes": [],
+        "checkedAt": 1796068523
+      },
+      "market": {
+        "market": {
+          "totalMarketCapUsd": 2006937900000,
+          "marketCapChange24hPct": -2.89,
+          "btcDominancePct": 58.19,
+          "ethDominancePct": 9.882,
+          "btcUsd": 58024.8,
+          "ethUsd": 1621.73,
+          "usdgUsd": 1.00002,
+          "fearAndGreed": {
+            "value": 8,
+            "label": "Extreme fear",
+            "updated": "2026-11-30T19:38:10.029Z"
+          }
+        },
+        "tokens": [
+          {
+            "input": "0x13E6993417616De724F2b337D65063f229e96718",
+            "address": "0x13e6993417616de724f2b337d65063f229e96718",
+            "symbol": "STOA",
+            "name": "STOA",
+            "listedOnCmc": true,
+            "priceUsd": 0.0000298338,
+            "marketCapUsd": 29833.763,
+            "liquidityUsd": 31385.631,
+            "high24hUsd": 0.0000466273,
+            "low24hUsd": 0.0000254901,
+            "last24h": {
+              "volumeUsd": 6875.2045,
+              "trades": 106,
+              "buyers": 45,
+              "sellers": 61,
+              "priceChangePct": -32.06
+            },
+            "pools": 2,
+            "cmcRiskLabel": "safe",
+            "website": "https://stoadex.com",
+            "x": "https://x.com/StoaDex",
+            "source": "CoinMarketCap DEX data"
+          }
+        ],
+        "note": "Context only, not advice. Prices here are CoinMarketCap's; the price a swap gets is the one quote returns. A low market cap or thin liquidity means a large trade moves the price a lot.",
+        "source": "Data from CoinMarketCap (coinmarketcap.com)",
+        "access": "CoinMarketCap Pro API"
+      },
+      "note": "A brief, not advice. Safety: Stoa's simulated buy and sell plus holders. Market: CoinMarketCap."
+    }
+  },
+  "stoaVerification": {
+    "paid": true,
+    "service": "ed1bd215",
+    "payment": {
+      "id": "ea3993f05539b163",
+      "method": "eip3009",
+      "from": "0x4588FA5148FdcCf2D74856037c71CaBE662087BC",
+      "amount": "0.01",
+      "tx": "0xc638439d1e2f7222737df4301baffe1126cd206b8e84ce1a7c6fe06fcd792cef"
+    }
+  },
+  "replayResponse": {
+    "status": 409,
+    "body": {
+      "error": "this payment was already used for a call"
+    }
+  },
+  "replayVerification": {
+    "paid": true,
+    "service": "ed1bd215",
+    "payment": {
+      "id": "ea3993f05539b163",
+      "method": "eip3009",
+      "from": "0x4588FA5148FdcCf2D74856037c71CaBE662087BC",
+      "amount": "0.01",
+      "tx": "0xc638439d1e2f7222737df4301baffe1126cd206b8e84ce1a7c6fe06fcd792cef"
+    },
+    "used": true,
+    "accept": false
+  },
+  "replayPassed": true,
+  "negativeTests": null,
+  "explorer": "https://robinhoodchain.blockscout.com/tx/0xc638439d1e2f7222737df4301baffe1126cd206b8e84ce1a7c6fe06fcd792cef"
+}
